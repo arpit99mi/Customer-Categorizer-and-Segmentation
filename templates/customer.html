@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Customer Segmentation AI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f6f9;
+        }
+        .card {
+            border-radius: 14px;
+        }
+        .form-label {
+            font-weight: 500;
+        }
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #0d6efd;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar bg-white shadow-sm mb-4">
+    <div class="container justify-content-center">
+        <span class="navbar-brand fw-bold fs-4">Customer Segmentation AI</span>
+    </div>
+</nav>
+
+<div class="container mb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <!-- FORM CARD -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-body p-4">
+
+                    <form action="/predict" method="post">
+
+                        <!-- BASIC INFO -->
+                        <div class="section-title">Basic Information</div>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Age</label>
+                                <input type="number" name="Age" class="form-control" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Education</label>
+                                <select name="Education" class="form-select">
+                                    <option value="0">Basic</option>
+                                    <option value="1">2n Cycle</option>
+                                    <option value="2">Graduation</option>
+                                    <option value="3">Master</option>
+                                    <option value="4">PhD</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Married</label>
+                                <select name="Marital_Status" class="form-select">
+                                    <option value="0">No</option>
+                                    <option value="1">Yes</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Has Kids</label>
+                                <select name="Parental_Status" class="form-select">
+                                    <option value="0">No</option>
+                                    <option value="1">Yes</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Children</label>
+                                <input type="number" name="Children" class="form-control">
+                            </div>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <!-- FINANCIAL -->
+                        <div class="section-title">Financial Profile</div>
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label class="form-label">Income</label>
+                                <input type="number" name="Income" class="form-control">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Total Spending</label>
+                                <input type="number" name="Total_Spending" class="form-control">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Recency</label>
+                                <input type="number" name="Recency" class="form-control">
+                            </div>
+                        </div>
+
+                        <hr class="my-4">
+                        <!--Day as a Customer-->
+                        <div class="section-title">Day as a Customer</div>
+                        <div class="row g-3">
+                            <div class="col-md-4"><input class="form-control"
+       placeholder="Number of Days"
+       name="Days_as_Customer"
+       required>
+</div>
+                        </div>
+                        <hr class="my-4">
+
+                        <!-- PRODUCT SPENDING -->
+                        <div class="section-title">Product Spending (In last 2 years)</div>
+                        <div class="row g-3">
+                            <div class="col-md-4"><input class="form-control" placeholder="Wines" name="Wines"></div>
+                            <div class="col-md-4"><input class="form-control" placeholder="Fruits" name="Fruits"></div>
+                            <div class="col-md-4"><input class="form-control" placeholder="Meat" name="Meat"></div>
+                            <div class="col-md-4"><input class="form-control" placeholder="Fish" name="Fish"></div>
+                            <div class="col-md-4"><input class="form-control" placeholder="Sweets" name="Sweets"></div>
+                            <div class="col-md-4"><input class="form-control" placeholder="Gold" name="Gold"></div>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <!-- PURCHASE BEHAVIOR -->
+                        <div class="section-title">Purchase Behavior</div>
+                        <div class="row g-3">
+                            <div class="col-md-4"><input class="form-control" placeholder="Web Purchases" name="Web"></div>
+                            <div class="col-md-4"><input class="form-control" placeholder="Catalog Purchases" name="Catalog"></div>
+                            <div class="col-md-4"><input class="form-control" placeholder="Store Purchases" name="Store"></div>
+                            <div class="col-md-4"><input class="form-control" placeholder="Discount Purchases" name="Discount_Purchases"></div>
+                            <div class="col-md-4"><input class="form-control" placeholder="Promotions Accepted" name="Total_Promo"></div>
+                            <div class="col-md-4"><input class="form-control" placeholder="Web Visits / Month" name="NumWebVisitsMonth"></div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 mt-4">
+                            Predict Customer Cluster
+                        </button>
+
+                    </form>
+                </div>
+            </div>
+
+            <!-- RESULT CARD -->
+            {% if cluster_title %}
+            <div class="card shadow text-center">
+                <div class="card-body p-4">
+                    <h5 class="text-muted">Predicted Segment</h5>
+                    <h2 class="text-primary">Cluster {{ cluster_id }}</h2>
+                    <h4 class="fw-bold">{{ cluster_title }}</h4>
+                    <p class="text-muted mt-2">{{ cluster_desc }}</p>
+                </div>
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

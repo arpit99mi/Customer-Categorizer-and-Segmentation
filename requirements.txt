@@ -1,0 +1,12 @@
+pandas
+numpy
+matplotlib
+scikit-learn
+seaborn
+plotly
+statsmodels
+xgboost
+gunicorn
+flask
+pymongo
+
